@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Pacifico&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="birthday-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Control Button -->
+    <button id="musicToggle" class="music-btn">
+        🔊
+    </button>
+
+    <div id="wishContainer" class="wish-container"></div>
+
+    <main class="container">
+        <div class="card glass">
+            <div class="image-wrapper">
+                <img src="birthday-image.jpg" alt="Happy Birthday" class="birthday-img">
+                <div class="overlay-shine"></div>
+            </div>
+
+            <div class="content">
+                <h1 class="title">Happy Birthday!</h1>
+                <p class="subtitle">Barakallah Fii Umrik</p>
+
+                <div class="message-box">
+                    <p>Semoga di pertambahan usiamu ini, sampean semakin bahagia, sehat selalu, dan tercapai segala
+                        cita-citamu. Tetaplah menjadi cahaya bagi orang-orang di sekitarmu! OJOK KAKEAN KOREA TERUS ✨
+                    </p>
+                </div>
+
+                <button id="celebrateBtn" class="btn-primary">
+                    <span class="btn-text">Make a Wish! 🎂</span>
+                    <span class="btn-particles"></span>
+                </button>
+
+                <!-- Wish Form (Hidden by default) -->
+                <div id="wishForm" class="wish-form hidden">
+                    <input type="text" id="wishInput" placeholder="Ketik harapanmu di sini..." maxlength="100">
+                    <button id="sendWishBtn" class="btn-send">Kirim 🚀</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

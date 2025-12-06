@@ -1,0 +1,469 @@
+:root {
+    --primary: #FF9A9E;
+    --secondary: #FECFEF;
+    --accent: #A18CD1;
+    --text-dark: #4A4A4A;
+    --text-light: #FFFFFF;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 50%, #fce4ec 100%);
+    overflow-x: hidden;
+    color: var(--text-dark);
+    position: relative;
+}
+
+/* Animated Background */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(255, 154, 158, 0.3), transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(161, 140, 209, 0.3), transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(254, 207, 239, 0.2), transparent 60%);
+    animation: bgPulse 15s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.1) rotate(5deg);
+        opacity: 1;
+    }
+}
+
+.container {
+    padding: 20px;
+    width: 100%;
+    max-width: 520px;
+    perspective: 1000px;
+    z-index: 10;
+}
+
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 2px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 2.5rem;
+    box-shadow:
+        0 8px 32px rgba(31, 38, 135, 0.15),
+        0 2px 8px rgba(255, 255, 255, 0.5) inset;
+    text-align: center;
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: float 6s ease-in-out infinite;
+}
+
+.card:hover {
+    transform: translateY(-8px) rotateX(2deg);
+    box-shadow:
+        0 15px 50px rgba(31, 38, 135, 0.25),
+        0 2px 8px rgba(255, 255, 255, 0.6) inset;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.image-wrapper {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    padding: 10px;
+    background: linear-gradient(135deg, #FECFEF, #FF9A9E, #A18CD1);
+    box-shadow:
+        0 15px 35px rgba(161, 140, 209, 0.3),
+        0 5px 15px rgba(255, 154, 158, 0.2);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.birthday-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) inset;
+}
+
+.title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, #FF9A9E 0%, #FBC2EB 50%, #A18CD1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.8rem;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+
+    0%,
+    100% {
+        filter: drop-shadow(2px 2px 4px rgba(255, 154, 158, 0.3));
+    }
+
+    50% {
+        filter: drop-shadow(2px 2px 8px rgba(161, 140, 209, 0.5));
+    }
+}
+
+.subtitle {
+    font-size: 1.15rem;
+    color: #999;
+    margin-bottom: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.message-box {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(254, 207, 239, 0.3));
+    padding: 1.8rem;
+    border-radius: 20px;
+    margin-bottom: 2.5rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #666;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #FF9A9E 0%, #FBC2EB 50%, #A18CD1 100%);
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow:
+        0 6px 20px rgba(255, 154, 158, 0.4),
+        0 2px 5px rgba(255, 255, 255, 0.3) inset;
+    position: relative;
+    overflow: hidden;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow:
+        0 8px 25px rgba(255, 154, 158, 0.5),
+        0 2px 5px rgba(255, 255, 255, 0.4) inset;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-primary.surrender {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    animation: pulse 1.5s infinite, wiggle 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(56, 239, 125, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(56, 239, 125, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(56, 239, 125, 0);
+    }
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-5deg);
+    }
+
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+/* Wish Form Styles */
+.wish-form {
+    margin-top: 2rem;
+    display: flex;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    height: 0;
+    overflow: hidden;
+}
+
+.wish-form.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    height: auto;
+    overflow: visible;
+}
+
+#wishInput {
+    flex: 1;
+    padding: 14px 24px;
+    border-radius: 50px;
+    border: 2px solid rgba(161, 140, 209, 0.3);
+    background: rgba(255, 255, 255, 0.9);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+#wishInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px rgba(161, 140, 209, 0.3);
+    transform: scale(1.02);
+}
+
+#wishInput::placeholder {
+    color: #aaa;
+}
+
+.btn-send {
+    background: linear-gradient(135deg, #A18CD1, #FBC2EB);
+    color: white;
+    border: none;
+    padding: 0 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(161, 140, 209, 0.4);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-send:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 6px 20px rgba(161, 140, 209, 0.5);
+}
+
+.btn-send:active {
+    transform: scale(0.95);
+}
+
+/* Floating Wishes Container */
+.wish-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.floating-wish {
+    position: absolute;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(254, 207, 239, 0.9));
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    box-shadow:
+        0 8px 25px rgba(161, 140, 209, 0.3),
+        0 2px 5px rgba(255, 255, 255, 0.5) inset;
+    white-space: nowrap;
+    animation: floatUp linear forwards;
+    bottom: -80px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateY(-30px) scale(1) rotate(5deg);
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-120vh) scale(0.8) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+    .title {
+        font-size: 2.2rem;
+    }
+
+    .card {
+        padding: 2rem 1.5rem;
+        border-radius: 25px;
+    }
+
+    .image-wrapper {
+        width: 180px;
+        height: 180px;
+    }
+
+    .message-box {
+        font-size: 0.95rem;
+        padding: 1.5rem;
+    }
+
+    .wish-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-send {
+        padding: 14px;
+    }
+
+    .floating-wish {
+        font-size: 0.9rem;
+        padding: 10px 18px;
+    }
+}
+
+/* Music Toggle Button */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF9A9E, #A18CD1);
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow:
+        0 8px 20px rgba(161, 140, 209, 0.4),
+        0 2px 5px rgba(255, 255, 255, 0.3) inset;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: musicFloat 3s ease-in-out infinite;
+}
+
+@keyframes musicFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.music-btn:hover {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow:
+        0 10px 30px rgba(161, 140, 209, 0.6),
+        0 2px 8px rgba(255, 255, 255, 0.5) inset;
+}
+
+.music-btn:active {
+    transform: scale(0.95);
+}
+
+.music-btn.muted {
+    background: linear-gradient(135deg, #999, #666);
+    animation: none;
+}
+
+.music-btn.muted::after {
+    content: '';
+    position: absolute;
+    width: 70%;
+    height: 3px;
+    background: white;
+    transform: rotate(45deg);
+    border-radius: 2px;
+}
